@@ -4,6 +4,10 @@
 
 🔗 **在线使用：[sakuraloveforever.github.io/kindle_notes_exporter](https://sakuraloveforever.github.io/kindle_notes_exporter/)**
 
+## 界面预览
+
+![Kindle 笔记导出工具界面](docs/images/kindle-preview.png)
+
 ## 功能
 
 - 🖱️ **拖拽上传** — 点击或拖拽 `My Clippings.txt` 到页面
