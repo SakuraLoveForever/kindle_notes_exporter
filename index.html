@@ -1,430 +1,67 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kindle笔记导出工具 - 免费在线版</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 40px 20px;
-        }
-        
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
-        
-        .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px;
-            text-align: center;
-        }
-        
-        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
-        .header p { opacity: 0.9; font-size: 1.1em; }
-        
-        .content { padding: 40px; }
-        
-        .upload-area {
-            border: 3px dashed #667eea;
-            border-radius: 15px;
-            padding: 60px 40px;
-            text-align: center;
-            background: #f8f9ff;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            margin-bottom: 30px;
-        }
-        
-        .upload-area:hover {
-            background: #eef0ff;
-            border-color: #764ba2;
-            transform: translateY(-2px);
-        }
-        
-        .upload-icon { font-size: 4em; margin-bottom: 20px; }
-        .upload-text { font-size: 1.3em; color: #555; margin-bottom: 15px; }
-        .upload-hint { color: #888; font-size: 0.9em; }
-        
-        input[type="file"] { display: none; }
-        
-        .books-section { display: none; }
-        .books-section.active { display: block; animation: fadeIn 0.5s ease; }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .stats {
-            background: #f0f0f0;
-            padding: 15px 25px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-            display: flex;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-        
-        .stat-item { display: flex; align-items: center; gap: 8px; }
-        .stat-number { font-size: 1.5em; font-weight: bold; color: #667eea; }
-        .stat-label { color: #666; }
-        
-        .global-actions { display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
-        
-        .btn {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1em;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 500;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-        }
-        
-        .btn-secondary { background: #f0f0f0; color: #555; }
-        .btn-secondary:hover { background: #e0e0e0; transform: translateY(-2px); }
-        
-        .book-card {
-            background: #f8f9ff;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-left: 4px solid #667eea;
-            transition: all 0.3s ease;
-        }
-        
-        .book-card:hover { transform: translateX(5px); box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
-        
-        .book-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        
-        .book-title { font-size: 1.3em; color: #333; font-weight: 600; }
-        .book-meta { color: #888; font-size: 0.9em; }
-        .book-actions { display: flex; gap: 10px; }
-        .btn-small { padding: 8px 16px; font-size: 0.9em; }
-        
-        .notes-preview {
-            background: white;
-            border-radius: 8px;
-            padding: 15px;
-            max-height: 200px;
-            overflow-y: auto;
-            font-family: "Courier New", monospace;
-            font-size: 0.9em;
-            line-height: 1.6;
-            color: #555;
-            border: 1px solid #e0e0e0;
-        }
-        
-        .preview-line { margin: 2px 0; }
-        
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: #333;
-            color: white;
-            padding: 15px 30px;
-            border-radius: 50px;
-            opacity: 0;
-            transition: all 0.3s ease;
-            z-index: 1000;
-        }
-        
-        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        
-        .footer {
-            text-align: center;
-            padding: 20px;
-            color: #888;
-            font-size: 0.9em;
-            border-top: 1px solid #eee;
-        }
-        
-        @media (max-width: 600px) {
-            .header h1 { font-size: 1.8em; }
-            .content { padding: 20px; }
-            .upload-area { padding: 40px 20px; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="拾页：纯本地 Kindle 笔记工作台。搜索、收藏、整理与导出，不上传你的阅读记录。">
+  <title>拾页 · Kindle 笔记工作台</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>📚 Kindle笔记导出工具</h1>
-            <p>免费在线工具，本地处理保护隐私</p>
-        </div>
-        
-        <div class="content">
-            <div class="upload-area" id="uploadArea">
-                <div class="upload-icon">📤</div>
-                <div class="upload-text">点击或拖拽上传 My Clippings.txt</div>
-                <div class="upload-hint">支持 Kindle 导出的笔记文件</div>
-                <input type="file" id="fileInput" accept=".txt">
-            </div>
-            
-            <div class="books-section" id="booksSection">
-                <div class="stats">
-                    <div class="stat-item">
-                        <span class="stat-number" id="bookCount">0</span>
-                        <span class="stat-label">本书籍</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number" id="noteCount">0</span>
-                        <span class="stat-label">条笔记</span>
-                    </div>
-                </div>
-                
-                <div class="global-actions">
-                    <button class="btn btn-primary" onclick="exportAll()">📦 统一导出全部</button>
-                    <button class="btn btn-secondary" onclick="resetAll()">🗑️ 清空重置</button>
-                </div>
-                
-                <div id="booksList"></div>
-            </div>
-        </div>
-        
-        <div class="footer">
-            <p>🔒 纯本地处理，文件不会上传到服务器 | 免费开源工具</p>
-        </div>
+  <a class="skip-link" href="#main">跳到笔记内容</a>
+  <aside class="sidebar" aria-label="笔记库导航">
+    <a class="brand" href="#main" aria-label="拾页首页"><span class="brand-mark" data-icon="book-open"></span><span>拾页<small>CLIPPINGS</small></span></a>
+    <div class="sidebar-divider"></div>
+    <p class="eyebrow sidebar-label">我的空间</p>
+    <nav class="main-nav">
+      <button class="nav-item active" id="allNav" aria-label="全部摘录" aria-pressed="true"><span data-icon="library"></span><span>全部摘录</span><span class="nav-count" id="navAllCount">0</span></button>
+      <button class="nav-item" id="favoriteNav" aria-label="我的收藏" aria-pressed="false"><span data-icon="star"></span><span>我的收藏</span><span class="nav-count" id="navFavoriteCount">0</span></button>
+    </nav>
+    <div class="sidebar-section book-navigation"><div class="sidebar-section-title"><p class="eyebrow">书架</p><span id="sidebarBookCount">0 本</span></div><div id="sidebarBooks" class="sidebar-books"><p class="sidebar-empty">导入后，书籍会出现在这里</p></div></div>
+    <div class="sidebar-section tag-navigation"><p class="eyebrow">标签索引</p><div id="sidebarTags" class="sidebar-tags"><p class="sidebar-empty">为摘录添加你的思考线索</p></div></div>
+    <div class="sidebar-bottom">
+      <div class="local-status"><span class="status-dot"></span><div><strong>只属于你的阅读空间</strong><p id="storageStatus" role="status">纯本地处理 · 无需登录</p></div></div>
+      <div class="sidebar-tools"><button id="themeBtn" class="icon-button" aria-label="切换为深色主题" title="切换主题"><span data-icon="moon"></span></button><button id="shortcutsBtn" class="text-button"><span data-icon="command"></span>快捷键</button><button id="clearBtn" class="icon-button" aria-label="清空笔记库" title="清空笔记库" disabled><span data-icon="trash-2"></span></button></div>
     </div>
-    
-    <div class="toast" id="toast"></div>
-    
-    <script>
-        let booksData = {};
-        
-        const uploadArea = document.getElementById('uploadArea');
-        const fileInput = document.getElementById('fileInput');
-        const booksSection = document.getElementById('booksSection');
-        const toast = document.getElementById('toast');
-        
-        uploadArea.addEventListener('click', () => fileInput.click());
-        
-        uploadArea.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            uploadArea.style.background = '#e0e4ff';
-            uploadArea.style.borderColor = '#764ba2';
-        });
-        
-        uploadArea.addEventListener('dragleave', () => {
-            uploadArea.style.background = '#f8f9ff';
-            uploadArea.style.borderColor = '#667eea';
-        });
-        
-        uploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadArea.style.background = '#f8f9ff';
-            uploadArea.style.borderColor = '#667eea';
-            const file = e.dataTransfer.files[0];
-            if (file && file.name.endsWith('.txt')) {
-                processFile(file);
-            } else {
-                showToast('请上传 .txt 格式的文件');
-            }
-        });
-        
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length > 0) {
-                processFile(e.target.files[0]);
-            }
-        });
-        
-        function processFile(file) {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const content = e.target.result;
-                parseClippings(content);
-            };
-            reader.readAsText(file, 'UTF-8');
-        }
-        
-        function parseClippings(content) {
-            booksData = {};
-            const entries = content.split('==========');
-            
-            entries.forEach(entry => {
-                const lines = entry.trim().split('\n').map(l => l.trim()).filter(l => l);
-                if (lines.length < 2) return;
-                
-                const firstLine = lines[0];
-                const bookMatch = firstLine.match(/^(.+?)\s*\((.+?)\)/);
-                
-                let bookName, author;
-                if (bookMatch) {
-                    bookName = bookMatch[1].trim();
-                    author = bookMatch[2].trim();
-                } else {
-                    bookName = firstLine.trim();
-                    author = '未知作者';
-                }
-                
-                let noteLines = [];
-                for (let i = 2; i < lines.length; i++) {
-                    if (lines[i] && !lines[i].startsWith('-') && !lines[i].startsWith('您在位置')) {
-                        noteLines.push(lines[i]);
-                    }
-                }
-                
-                const noteContent = noteLines.join('\n').trim();
-                if (!noteContent) return;
-                
-                if (!booksData[bookName]) {
-                    booksData[bookName] = { author: author, notes: [] };
-                }
-                booksData[bookName].notes.push(noteContent);
-            });
-            
-            displayBooks();
-            showToast(`成功解析 ${Object.keys(booksData).length} 本书籍`);
-        }
-        
-        function displayBooks() {
-            const booksList = document.getElementById('booksList');
-            const bookCount = document.getElementById('bookCount');
-            const noteCount = document.getElementById('noteCount');
-            
-            let totalNotes = 0;
-            let html = '';
-            
-            for (const [bookName, data] of Object.entries(booksData)) {
-                totalNotes += data.notes.length;
-                
-                const preview = data.notes.slice(0, 3).map((note, idx) => {
-                    const shortNote = note.length > 80 ? note.substring(0, 80) + '...' : note;
-                    return `<div class="preview-line">${idx + 1}. ${escapeHtml(shortNote)}</div>`;
-                }).join('');
-                
-                html += `
-                    <div class="book-card">
-                        <div class="book-header">
-                            <div>
-                                <div class="book-title">${escapeHtml(bookName)}</div>
-                                <div class="book-meta">${escapeHtml(data.author)} · ${data.notes.length} 条笔记</div>
-                            </div>
-                            <div class="book-actions">
-                                <button class="btn btn-primary btn-small" onclick="exportBook('${escapeJs(bookName)}')">
-                                    ⬇️ 导出
-                                </button>
-                            </div>
-                        </div>
-                        <div class="notes-preview">
-                            ${preview}
-                            ${data.notes.length > 3 ? `<div class="preview-line">... 还有 ${data.notes.length - 3} 条笔记</div>` : ''}
-                        </div>
-                    </div>
-                `;
-            }
-            
-            booksList.innerHTML = html;
-            bookCount.textContent = Object.keys(booksData).length;
-            noteCount.textContent = totalNotes;
-            booksSection.classList.add('active');
-        }
-        
-        function exportBook(bookName) {
-            const data = booksData[bookName];
-            if (!data) return;
-            
-            let content = bookName + '\n\n';
-            data.notes.forEach((note, idx) => {
-                content += `${idx + 1}. ${note}\n\n`;
-            });
-            
-            downloadFile(content, `${sanitizeFilename(bookName)}_笔记.txt`);
-            showToast(`《${bookName}》导出成功`);
-        }
-        
-        function exportAll() {
-            let content = '';
-            let isFirst = true;
-            
-            for (const [bookName, data] of Object.entries(booksData)) {
-                if (!isFirst) {
-                    content += '\n\n==================\n\n';
-                }
-                isFirst = false;
-                
-                content += bookName + '\n\n';
-                data.notes.forEach((note, idx) => {
-                    content += `${idx + 1}. ${note}\n\n`;
-                });
-            }
-            
-            downloadFile(content, 'Kindle笔记合集.txt');
-            showToast('全部笔记导出成功');
-        }
-        
-        function downloadFile(content, filename) {
-            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-        
-        function resetAll() {
-            booksData = {};
-            booksSection.classList.remove('active');
-            fileInput.value = '';
-            showToast('已重置，请上传新文件');
-        }
-        
-        function showToast(message) {
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
-        }
-        
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-        
-        function escapeJs(text) {
-            return text.replace(/'/g, "\\'").replace(/"/g, '\\"');
-        }
-        
-        function sanitizeFilename(name) {
-            return name.replace(/[<>:\"/\\|?*]/g, '_').substring(0, 50);
-        }
-    </script>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="topbar"><div><span class="topbar-title">Kindle 笔记工作台</span><span class="topbar-badge"><span class="status-dot"></span>本地运行</span></div><div class="topbar-actions"><button class="button secondary" id="importBtn"><span data-icon="plus"></span>添加文件</button><button class="button primary" id="exportBtn" aria-label="导出笔记" disabled><span data-icon="download"></span>导出笔记</button></div></header>
+    <div class="main-content">
+      <div id="storageWarning" class="notice storage-warning" role="alert" hidden></div>
+      <section id="emptyState" class="empty-state">
+        <div class="intro"><p class="eyebrow accent">A HOME FOR YOUR HIGHLIGHTS</p><h1>让读过的，留下来。</h1><p class="intro-copy">把散落在 Kindle 里的灵感，<br class="mobile-break">整理成随时可以重读的收藏。</p></div>
+        <div class="welcome-layout">
+          <button id="uploadArea" class="upload-area" aria-label="点击或拖入 Kindle 笔记文件"><span class="upload-symbol" data-icon="upload"></span><strong>把你的阅读，带到这里</strong><span>拖入 <b>My Clippings.txt</b>，或点击选择文件</span><span class="upload-filetypes">支持多个 TXT 文件与拾页 JSON 备份</span><span class="upload-callout">选择笔记文件<span data-icon="arrow-up-right"></span></span></button>
+          <div class="welcome-art" aria-hidden="true"><div class="art-topline"><span>THE READING ROOM</span><span>01 / ∞</span></div><div class="art-quote">“</div><p>阅读的意义，<br>藏在你画线的地方。</p><div class="art-line"></div><span class="art-caption">HIGHLIGHT. COLLECT. REVISIT.</span><div class="book-illustration"><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="welcome-bottom"><p><span data-icon="shield-check"></span>文件留在你的设备上，断网也能使用。</p><button id="sampleBtn" class="text-button accent">体验示例<span data-icon="arrow-right"></span></button></div>
+        <div class="steps"><div><span>01</span><strong>连接 Kindle</strong><p>通过 USB 打开设备的 documents 文件夹</p></div><div><span>02</span><strong>找到笔记文件</strong><p>将 My Clippings.txt 拖到上方导入</p></div><div><span>03</span><strong>整理与重读</strong><p>收藏、检索，导出到你的知识库</p></div></div>
+      </section>
+      <section id="workspace" hidden>
+        <div id="demoBanner" class="notice demo-banner" hidden><span data-icon="sparkles"></span><span>示例模式 · 以下是演示摘录，尚未保存到笔记库。导入真实文件会替换示例。</span><button id="exitDemoBtn" class="text-button">退出示例</button></div>
+        <div class="section-heading"><div><p class="eyebrow accent">YOUR READING, COLLECTED</p><h1 id="viewTitle">全部摘录</h1><p>重拾画过的线，让灵感再次发生。</p></div><span class="library-symbol" data-icon="book-open"></span></div>
+        <div class="stats-grid"><div class="stat"><span>书架藏书</span><strong id="totalBooks">0</strong><small>本书，构成你的精神地图</small></div><div class="stat"><span>摘录与笔记</span><strong id="totalNotes">0</strong><small>条值得再次遇见的文字</small></div><div class="stat"><span>特别收藏</span><strong id="totalFavorites">0</strong><small>条与你产生过共鸣的片段</small></div></div>
+        <div class="library-toolbar"><label class="search-field"><span data-icon="search"></span><input type="search" id="searchInput" aria-label="搜索笔记" placeholder="搜索书名、作者、摘录、标签…" autocomplete="off"><kbd>/</kbd></label><div class="toolbar-filters"><label class="sr-only" for="bookFilter">筛选书籍</label><select id="bookFilter"><option value="">全部书籍</option></select><label class="sr-only" for="typeFilter">筛选类型</label><select id="typeFilter"><option value="">全部类型</option><option value="highlight">标注</option><option value="note">笔记</option></select><label class="sr-only" for="tagFilter">筛选标签</label><select id="tagFilter"><option value="">全部标签</option></select><label class="sr-only" for="sortSelect">排序方式</label><select id="sortSelect"><option value="original">导入顺序</option><option value="reverse">最近导入</option><option value="title">按书名</option><option value="location">按位置</option></select></div></div>
+        <div class="results-bar"><label class="check-label"><input type="checkbox" id="selectAll">全选结果</label><p id="resultsCount" role="status" aria-live="polite"></p><button id="resetFilters" class="text-button">重置筛选</button></div>
+        <div id="notesList" class="notes-list"></div>
+        <div id="noResults" class="no-results" hidden><span data-icon="search"></span><h2>还没找到这条灵感</h2><p>换个关键词，或重置筛选再看看。</p><button class="button secondary" id="noResultsReset">重置筛选</button></div>
+        <div class="pagination" id="pagination" hidden><button id="prevPage" class="button secondary"><span data-icon="chevron-left"></span>上一页</button><span id="pageInfo"></span><button id="nextPage" class="button secondary">下一页<span data-icon="chevron-right"></span></button></div>
+        <div id="selectionBar" class="selection-bar" hidden><span data-icon="check"></span><span id="selectionCount"></span><button id="clearSelection" class="text-button">取消选择</button><button id="exportSelected" class="button primary"><span data-icon="download"></span>导出所选</button></div>
+      </section>
+      <div id="importReport" class="notice import-report" role="status" aria-live="polite" hidden></div>
+      <footer class="page-footer"><span>拾页 · 把灵感留给自己</span><span><span data-icon="lock-keyhole"></span>无上传 · 无追踪 · 无账户</span></footer>
+    </div>
+  </main>
+  <input type="file" id="fileInput" accept=".txt,.json" multiple hidden>
+  <div id="busyOverlay" class="busy-overlay" hidden><span class="spinner"></span><span id="busyText">正在整理你的笔记…</span></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="readerDialog" class="reader-dialog" aria-labelledby="readerTitle"><div class="dialog-topline"><span class="eyebrow" id="readerType"></span><button class="icon-button" data-close aria-label="关闭阅读"><span data-icon="x"></span></button></div><h2 id="readerTitle"></h2><p id="readerMeta" class="muted"></p><div id="readerText" class="reader-text"></div><div id="readerTags" class="reader-tags"></div><div class="dialog-footer reader-actions"><div><button id="readerFavorite" class="button secondary"></button><button id="readerTagBtn" class="button secondary"><span data-icon="tag"></span>标签</button><button id="readerCopy" class="button secondary"><span data-icon="copy"></span>复制</button></div><div class="reader-navigation"><button id="readerPrev" class="icon-button" aria-label="上一篇"><span data-icon="chevron-left"></span></button><span id="readerPosition"></span><button id="readerNext" class="icon-button" aria-label="下一篇"><span data-icon="chevron-right"></span></button></div></div></dialog>
+  <dialog id="tagDialog" class="small-dialog" aria-labelledby="tagTitle"><div class="dialog-topline"><span class="dialog-icon" data-icon="tag"></span><button class="icon-button" data-close aria-label="关闭标签编辑"><span data-icon="x"></span></button></div><h2 id="tagTitle">给灵感一条线索</h2><p class="muted">标签会随 JSON 备份一起保存。</p><label for="tagInput" class="field-label">标签（用逗号分隔）</label><input id="tagInput" class="text-input" placeholder="例如：方法，写作，值得重读"><div class="dialog-footer"><button class="button secondary" data-close>取消</button><button id="saveTags" class="button primary">保存标签</button></div></dialog>
+  <dialog id="exportDialog" class="small-dialog" aria-labelledby="exportTitle"><div class="dialog-topline"><span class="dialog-icon" data-icon="download"></span><button class="icon-button" data-close aria-label="关闭导出"><span data-icon="x"></span></button></div><h2 id="exportTitle">带走你的灵感</h2><p class="muted">保留文字，也保留它们的来处。</p><label class="field-label" for="exportScope">导出范围</label><select id="exportScope" class="full-width"></select><fieldset class="format-options"><legend class="field-label">文件格式</legend><label><input type="radio" name="exportFormat" value="md" checked><span><strong>Markdown</strong><small>Obsidian / 知识库</small></span></label><label><input type="radio" name="exportFormat" value="txt"><span><strong>TXT</strong><small>纯文本阅读</small></span></label><label><input type="radio" name="exportFormat" value="json"><span><strong>JSON</strong><small>完整备份与恢复</small></span></label></fieldset><p id="exportSummary" class="export-summary" role="status"></p><div class="dialog-footer"><button class="button secondary" data-close>取消</button><button id="downloadBtn" class="button primary"><span data-icon="download"></span>下载文件</button></div></dialog>
+  <dialog id="clearDialog" class="small-dialog" aria-labelledby="clearTitle"><div class="dialog-topline"><span class="dialog-icon" data-icon="trash-2"></span><button class="icon-button" data-close aria-label="关闭清空确认"><span data-icon="x"></span></button></div><h2 id="clearTitle">清空这个阅读空间？</h2><p class="muted">将移除当前笔记、收藏与标签。建议先导出 JSON 备份，原始 Kindle 文件不会受影响。</p><div class="dialog-footer"><button class="button secondary" data-close>保留笔记</button><button id="confirmClear" class="button danger">确认清空</button></div></dialog>
+  <dialog id="shortcutsDialog" class="small-dialog" aria-labelledby="shortcutsTitle"><div class="dialog-topline"><span class="dialog-icon" data-icon="command"></span><button class="icon-button" data-close aria-label="关闭快捷键说明"><span data-icon="x"></span></button></div><h2 id="shortcutsTitle">少一点点击，多一点专注</h2><dl class="shortcut-list"><div><dt>搜索笔记</dt><dd><kbd>/</kbd> 或 <kbd>Ctrl / ⌘ K</kbd></dd></div><div><dt>关闭弹窗</dt><dd><kbd>Esc</kbd></dd></div><div><dt>移动焦点 / 执行操作</dt><dd><kbd>Tab</kbd> / <kbd>Enter</kbd></dd></div></dl><p class="muted">输入文字与中文输入法合成期间，快捷键不会打断你。</p></dialog>
+  <noscript><p class="noscript">请启用 JavaScript，以在本地解析和整理笔记。</p></noscript>
 </body>
 </html>

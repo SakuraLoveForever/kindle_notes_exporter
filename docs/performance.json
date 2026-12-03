@@ -1,0 +1,33 @@
+{
+  "browser": "148.0.7778.96",
+  "notes": 10000,
+  "books": 100,
+  "parse_and_merge_ms": [
+    {
+      "ms": 106.79999999981374,
+      "count": 10000
+    },
+    {
+      "ms": 82.20000000018626,
+      "count": 10000
+    },
+    {
+      "ms": 97.5,
+      "count": 10000
+    },
+    {
+      "ms": 74.8999999994412,
+      "count": 10000
+    },
+    {
+      "ms": 63.10000000055879,
+      "count": 10000
+    }
+  ],
+  "full_file_import_to_two_animation_frames_ms": 217,
+  "first_page_cards": 24,
+  "first_page_dom_nodes": 1223,
+  "search_to_two_animation_frames_ms": 22.8,
+  "runtime_requests": "local file resources only; external requests checked in acceptance run",
+  "method": "Headless Chromium, 1440x1000; core samples include parsing+exact merging; import includes File.text, parsing, merge, localStorage, options+24 cards and two frames; search includes filter/render/two frames. Not comparable to old three-preview UI synchronous measurement."
+}

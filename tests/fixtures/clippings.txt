@@ -1,0 +1,32 @@
+﻿深度工作（卡尔·纽波特）
+- 您在位置 #123-125 的标注 | 添加于 2024年1月15日星期一 下午8:30:00
+
+专注是一种值得练习的能力。
+
+- 保留正文中的列表。
+==========
+The Art (Volume I) (A. Writer)
+- Your Note on page 42 | Location 520-525 | Added on Sunday, January 21, 2024 10:00:00 AM
+
+One line.
+Another line with <script>window.hacked=true</script> and "quotes".
+==========
+同名书 (作者甲)
+- 您在位置 #1 的标注 | 添加于 2024年1月2日 上午9:00:00
+
+第一位作者的句子。
+==========
+同名书 (作者乙)
+- Your Highlight on page 8 | Location 21-22 | Added on Monday, January 22, 2024 9:00:00 AM
+
+第二位作者的句子。
+==========
+空白书签 (作者)
+- Your Bookmark on page 12 | Location 90 | Added on Monday, January 22, 2024
+
+==========
+损坏条目
+不是 Kindle 元数据
+
+这条不应被导入。
+==========
