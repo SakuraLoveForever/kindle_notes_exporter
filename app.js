@@ -4,7 +4,6 @@
   const Core = KindleCore;
   const $ = (id) => document.getElementById(id);
   const STORAGE = 'kindle-notes-library-v1';
-  const THEME = 'kindle-notes-theme';
   const PAGE_SIZE = 24;
   const paths = {
     'book-open': '<path d="M12 7v14m0-14C8 3 3 3 2 3v17c4-1 7 0 10 1m0-14c4-4 9-4 10-4v17c-4-1-7 0-10 1"/>',
@@ -17,8 +16,6 @@
     tag: '<path d="m20.6 13.4-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1"/>',
     copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4"/>',
     'trash-2': '<path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/>',
-    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>',
-    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>',
     command: '<path d="M9 7V4.5A2.5 2.5 0 1 0 6.5 7H17.5A2.5 2.5 0 1 0 15 4.5V19.5A2.5 2.5 0 1 0 17.5 17H6.5A2.5 2.5 0 1 0 9 19.5V7Z"/>',
     'arrow-up-right': '<path d="M7 17 17 7M7 7h10v10"/>',
     'arrow-right': '<path d="M4 12h16m-6-6 6 6-6 6"/>',
@@ -448,17 +445,7 @@
     closeDialog($('clearDialog'));
     toast('笔记库已清空，原始文件未受影响');
   }
-  function applyTheme(theme, persist) {
-    document.documentElement.dataset.theme = theme;
-    const dark = theme === 'dark';
-    $('themeBtn').setAttribute('aria-label', dark ? '切换为浅色主题' : '切换为深色主题');
-    $('themeBtn').replaceChildren(icon(dark ? 'sun' : 'moon'));
-    if (persist) {
-      try { localStorage.setItem(THEME, theme); } catch { toast('主题已切换；浏览器未允许保存此偏好。'); }
-    }
-  }
   hydrateIcons();
-  try { applyTheme(localStorage.getItem(THEME) === 'dark' ? 'dark' : 'light', false); } catch { applyTheme('light', false); }
   try {
     const saved = localStorage.getItem(STORAGE);
     if (saved) notes = Core.mergeNotes([], Core.parseBackup(saved)).notes;
@@ -479,7 +466,6 @@
   $('exportSelected').addEventListener('click', () => openExport('selected'));
   $('exportScope').addEventListener('change', updateExportSummary);
   $('downloadBtn').addEventListener('click', download);
-  $('themeBtn').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
   $('shortcutsBtn').addEventListener('click', () => showDialog('shortcutsDialog'));
   $('clearBtn').addEventListener('click', () => showDialog('clearDialog'));
   $('confirmClear').addEventListener('click', clearLibrary);

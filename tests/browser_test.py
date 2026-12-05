@@ -21,6 +21,48 @@ def import_notes(page, files, *, drop=False):
     expect(page.locator('#importBtn')).to_be_enabled(timeout=20000)
 
 
+def check_dark_only(browser):
+    legacy = json.dumps({'app': 'kindle-notes', 'version': 1, 'notes': [{
+        'id': 'legacy-note', 'title': '既有笔记', 'author': '原作者', 'text': '保留我的阅读记录。',
+        'type': 'highlight', 'location': '10-11', 'page': '2', 'date': '2026年12月3日',
+        'favorite': True, 'tags': ['原有标签']
+    }]}, ensure_ascii=False)
+    context = browser.new_context(viewport={'width': 1440, 'height': 1000}, color_scheme='light')
+    page = context.new_page()
+    page.goto(URL)
+    expect(page.locator('html')).to_have_css('color-scheme', 'dark')
+    expect(page.locator('body')).to_have_css('background-color', 'rgb(23, 27, 25)')
+    page.evaluate("""backup => {
+        localStorage.setItem('kindle-notes-theme', 'light');
+        localStorage.setItem('kindle-notes-library-v1', backup);
+    }""", legacy)
+    for _ in range(2):
+        page.reload()
+        expect(page.locator('html')).to_have_css('color-scheme', 'dark')
+        expect(page.locator('body')).to_have_css('background-color', 'rgb(23, 27, 25)')
+        expect(page.locator('#bookFilter')).to_have_css('color-scheme', 'dark')
+        expect(page.get_by_role('button', name='切换为深色主题')).to_have_count(0)
+        expect(page.get_by_role('button', name='切换为浅色主题')).to_have_count(0)
+        expect(page.locator('#totalNotes')).to_have_text('1')
+        expect(page.locator('#totalFavorites')).to_have_text('1')
+        expect(page.locator('.note-card')).to_contain_text('原有标签')
+        expect(page.locator('.note-card')).to_contain_text('保留我的阅读记录。')
+        assert page.evaluate("localStorage.getItem('kindle-notes-library-v1')") == legacy
+        assert page.evaluate("localStorage.getItem('kindle-notes-theme')") == 'light'
+    context.close()
+    no_js = browser.new_context(java_script_enabled=False, color_scheme='light')
+    page = no_js.new_page()
+    page.goto(URL)
+    expect(page.locator('html')).to_have_css('color-scheme', 'dark')
+    expect(page.locator('body')).to_have_css('background-color', 'rgb(23, 27, 25)')
+    expect(page.locator('#bookFilter')).to_have_css('color-scheme', 'dark')
+    expect(page.locator('meta[name=color-scheme]')).to_have_attribute('content', 'dark')
+    expect(page.get_by_role('button', name='切换为深色主题')).to_have_count(0)
+    expect(page.get_by_role('button', name='切换为浅色主题')).to_have_count(0)
+    no_js.close()
+    print('PASS: dark-only first load/reload, legacy light preference ignored, light OS, native controls, no JavaScript, existing data preserved')
+
+
 def check_parser_regressions(browser):
     context = browser.new_context(viewport={'width': 1440, 'height': 1000}, accept_downloads=True)
     page = context.new_page()
@@ -175,6 +217,7 @@ def run():
         chromium = str(cached) if cached.exists() else None
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=chromium, headless=True)
+        check_dark_only(browser)
         context = browser.new_context(viewport={'width': 1440, 'height': 1000}, accept_downloads=True)
         context.grant_permissions(['clipboard-read', 'clipboard-write'])
         page = context.new_page()
@@ -251,13 +294,11 @@ def run():
         page.locator('#typeFilter').select_option('note')
         expect(page.locator('.note-card')).to_have_count(1)
         page.get_by_role('button', name='重置筛选').click()
-        page.get_by_role('button', name='切换为深色主题').click()
-        expect(page.locator('html')).to_have_attribute('data-theme', 'dark')
+        expect(page.locator('html')).to_have_css('color-scheme', 'dark')
         page.wait_for_timeout(300)
         page.screenshot(path=str(SCREENSHOTS / 'workspace-dark.png'), full_page=True)
         page.reload()
-        expect(page.locator('html')).to_have_attribute('data-theme', 'dark')
-        page.get_by_role('button', name='切换为浅色主题').click()
+        expect(page.locator('html')).to_have_css('color-scheme', 'dark')
         page.wait_for_timeout(300)
         page.screenshot(path=str(SCREENSHOTS / 'workspace-library.png'), full_page=True)
         for width in [1024, 768, 390]:
@@ -323,7 +364,7 @@ def run():
         check_parser_regressions(browser)
         measure_performance(browser)
         browser.close()
-        print('PASS: file:// workspace, imports, dedupe, search, reader, tags/favorites, persistence, exports, backup, themes, layout, errors, clearing, keyboard, reduced motion, storage failure; 0 page errors / 0 external requests')
+        print('PASS: file:// workspace, imports, dedupe, search, reader, tags/favorites, persistence, exports, backup, dark-only layout, errors, clearing, keyboard, reduced motion, storage failure; 0 page errors / 0 external requests')
 
 
 if __name__ == '__main__':
