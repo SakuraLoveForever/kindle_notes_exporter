@@ -421,7 +421,8 @@ def check_workspace_upgrade(browser):
     page.locator('#searchInput').fill('不存在的检索词')
     expect(page.locator('#noResults')).to_be_visible()
     expect(page.locator('#selectAll')).to_be_disabled()
-    page.locator('#noResultsReset').click()
+    page.locator('#noResultsReset').press('Enter')
+    expect(page.locator('#searchInput')).to_be_focused()
     expect(page.locator('.note-card')).to_have_count(24)
     # Hover and focus remain visible without moving the control's layout box.
     page.locator('#gridView').focus()
