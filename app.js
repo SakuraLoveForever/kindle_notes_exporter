@@ -313,7 +313,10 @@
   $('searchInput').addEventListener('input', () => { workspace.setFilters({ query: $('searchInput').value }); renderResults(); });
   [['bookFilter', 'book'], ['typeFilter', 'type'], ['tagFilter', 'tag'], ['sortSelect', 'sort']].forEach(([id, key]) => $(id).addEventListener('change', () => changeFilters({ [key]: $(id).value })));
   $('resetFilters').addEventListener('click', resetFilters);
-  $('noResultsReset').addEventListener('click', resetFilters);
+  $('noResultsReset').addEventListener('click', () => {
+    resetFilters();
+    $('searchInput').focus();
+  });
   $('selectAll').addEventListener('change', () => { workspace.selectVisible($('selectAll').checked); View.updateSelection(workspace.snapshot()); });
   $('clearSelection').addEventListener('click', () => { workspace.clearSelection(); View.updateSelection(workspace.snapshot()); });
   ['grid', 'list'].forEach((view) => $(`${view}View`).addEventListener('click', () => {
