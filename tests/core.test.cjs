@@ -5,8 +5,8 @@ const path = require('node:path');
 const Core = require('../core.js');
 const fixture = fs.readFileSync(path.join(__dirname, 'fixtures/clippings.txt'), 'utf8');
 
-test('parses localized metadata without losing multiline or hyphen-led body', () => {
-  const { notes, skipped } = Core.parseClippings(fixture.replace(/\n/g, '\r\n'));
+for (const newline of ['\n', '\r\n']) test(`parses localized metadata without losing multiline or hyphen-led body (${JSON.stringify(newline)})`, () => {
+  const { notes, skipped } = Core.parseClippings(fixture.replace(/\r?\n/g, newline));
   assert.equal(notes.length, 4);
   assert.equal(skipped, 2);
   assert.equal(notes[0].title, '深度工作');

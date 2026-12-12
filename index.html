@@ -7,62 +7,186 @@
   <meta name="description" content="拾页：纯本地 Kindle 笔记工作台。搜索、收藏、整理与导出，不上传你的阅读记录。">
   <title>拾页 · Kindle 笔记工作台</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles/workspace.css">
+  <link rel="stylesheet" href="styles/dialogs.css">
   <script src="core.js" defer></script>
+  <script src="js/workspace.js" defer></script>
+  <script src="js/io.js" defer></script>
+  <script src="js/view.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到笔记内容</a>
   <aside class="sidebar" aria-label="笔记库导航">
-    <a class="brand" href="#main" aria-label="拾页首页"><span class="brand-mark" data-icon="book-open"></span><span>拾页<small>CLIPPINGS</small></span></a>
+    <a class="brand" href="#main" aria-label="拾页首页">
+      <span class="brand-mark" data-icon="book-open"></span>
+      <span>拾页<small>CLIPPINGS</small></span>
+    </a>
     <div class="sidebar-divider"></div>
-    <p class="eyebrow sidebar-label">我的空间</p>
-    <nav class="main-nav">
-      <button class="nav-item active" id="allNav" aria-label="全部摘录" aria-pressed="true"><span data-icon="library"></span><span>全部摘录</span><span class="nav-count" id="navAllCount">0</span></button>
-      <button class="nav-item" id="favoriteNav" aria-label="我的收藏" aria-pressed="false"><span data-icon="star"></span><span>我的收藏</span><span class="nav-count" id="navFavoriteCount">0</span></button>
+    <p class="eyebrow sidebar-label">我的阅读空间</p>
+    <nav class="main-nav" aria-label="摘录分类">
+      <button class="nav-item active" id="allNav" aria-label="全部摘录" aria-pressed="true">
+        <span data-icon="library"></span><span>全部摘录</span><span class="nav-count" id="navAllCount">0</span>
+      </button>
+      <button class="nav-item" id="favoriteNav" aria-label="我的收藏" aria-pressed="false">
+        <span data-icon="star"></span><span>我的收藏</span><span class="nav-count" id="navFavoriteCount">0</span>
+      </button>
     </nav>
-    <div class="sidebar-section book-navigation"><div class="sidebar-section-title"><p class="eyebrow">书架</p><span id="sidebarBookCount">0 本</span></div><div id="sidebarBooks" class="sidebar-books"><p class="sidebar-empty">导入后，书籍会出现在这里</p></div></div>
-    <div class="sidebar-section tag-navigation"><p class="eyebrow">标签索引</p><div id="sidebarTags" class="sidebar-tags"><p class="sidebar-empty">为摘录添加你的思考线索</p></div></div>
+    <section class="sidebar-section book-navigation" aria-label="书架">
+      <div class="sidebar-section-title"><p class="eyebrow">书架</p><span id="sidebarBookCount">0 本</span></div>
+      <div id="sidebarBooks" class="sidebar-books"><p class="sidebar-empty">导入后，书籍会出现在这里</p></div>
+    </section>
+    <section class="sidebar-section tag-navigation" aria-label="标签索引">
+      <p class="eyebrow">标签索引</p>
+      <div id="sidebarTags" class="sidebar-tags"><p class="sidebar-empty">为摘录添加你的思考线索</p></div>
+    </section>
     <div class="sidebar-bottom">
-      <div class="local-status"><span class="status-dot"></span><div><strong>只属于你的阅读空间</strong><p id="storageStatus" role="status">纯本地处理 · 无需登录</p></div></div>
-      <div class="sidebar-tools"><button id="shortcutsBtn" class="text-button"><span data-icon="command"></span>快捷键</button><button id="clearBtn" class="icon-button" aria-label="清空笔记库" title="清空笔记库" disabled><span data-icon="trash-2"></span></button></div>
+      <div class="local-status">
+        <span class="status-dot"></span>
+        <div><strong>只属于你的阅读空间</strong><p id="storageStatus" role="status">纯本地处理 · 无需登录</p></div>
+      </div>
+      <div class="sidebar-tools">
+        <span>拾页 · 阅读的另一页</span>
+        <button id="clearBtn" class="icon-button" aria-label="清空笔记库" title="清空笔记库" disabled><span data-icon="trash-2"></span></button>
+      </div>
     </div>
   </aside>
   <main id="main" tabindex="-1">
-    <header class="topbar"><div><span class="topbar-title">Kindle 笔记工作台</span><span class="topbar-badge"><span class="status-dot"></span>本地运行</span></div><div class="topbar-actions"><button class="button secondary" id="importBtn"><span data-icon="plus"></span>添加文件</button><button class="button primary" id="exportBtn" aria-label="导出笔记" disabled><span data-icon="download"></span>导出笔记</button></div></header>
+    <header class="topbar">
+      <div class="topbar-identity">
+        <a class="brand welcome-brand" href="#main" aria-label="拾页首页">
+          <span class="brand-mark" data-icon="book-open"></span><span>拾页<small>CLIPPINGS</small></span>
+        </a>
+        <span class="topbar-title">Kindle 笔记工作台</span>
+        <span class="topbar-badge"><span class="status-dot"></span>本地运行</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="shortcutsBtn" class="icon-button" aria-label="快捷键" title="快捷键"><span data-icon="command"></span></button>
+        <span class="action-divider" aria-hidden="true"></span>
+        <button class="button secondary" id="importBtn"><span data-icon="plus"></span>添加文件</button>
+        <button class="button primary" id="exportBtn" aria-label="导出笔记" disabled><span data-icon="download"></span>导出笔记</button>
+      </div>
+    </header>
     <div class="main-content">
       <div id="storageWarning" class="notice storage-warning" role="alert" hidden></div>
+      <div id="reportPanel" class="report-panel" hidden>
+        <div id="importReport" class="notice import-report" role="status" aria-live="polite" hidden></div>
+        <button id="dismissReport" class="icon-button" aria-label="关闭导入报告" title="关闭导入报告"><span data-icon="x"></span></button>
+      </div>
       <section id="emptyState" class="empty-state">
-        <div class="intro"><p class="eyebrow accent">A HOME FOR YOUR HIGHLIGHTS</p><h1>让读过的，留下来。</h1><p class="intro-copy">把散落在 Kindle 里的灵感，<br class="mobile-break">整理成随时可以重读的收藏。</p></div>
         <div class="welcome-layout">
-          <button id="uploadArea" class="upload-area" aria-label="点击或拖入 Kindle 笔记文件"><span class="upload-symbol" data-icon="upload"></span><strong>把你的阅读，带到这里</strong><span>拖入 <b>My Clippings.txt</b>，或点击选择文件</span><span class="upload-filetypes">支持多个 TXT 文件与拾页 JSON 备份</span><span class="upload-callout">选择笔记文件<span data-icon="arrow-up-right"></span></span></button>
-          <div class="welcome-art" aria-hidden="true"><div class="art-topline"><span>THE READING ROOM</span><span>01 / ∞</span></div><div class="art-quote">“</div><p>阅读的意义，<br>藏在你画线的地方。</p><div class="art-line"></div><span class="art-caption">HIGHLIGHT. COLLECT. REVISIT.</span><div class="book-illustration"><i></i><i></i><i></i></div></div>
+          <div class="welcome-copy">
+            <div class="intro">
+              <p class="eyebrow accent"><span class="eyebrow-line"></span>A QUIET PLACE FOR YOUR HIGHLIGHTS</p>
+              <h1 aria-label="让读过的，留下来。"><span>让读过的，</span><span>留下来。</span></h1>
+              <p class="intro-copy">把 Kindle 画过的线，留在自己的阅读空间。<br>全文检索、收藏整理，随时导出到你的知识库。</p>
+            </div>
+            <button id="uploadArea" class="upload-area" aria-label="点击或拖入 Kindle 笔记文件">
+              <span class="upload-symbol" data-icon="upload"></span>
+              <span class="upload-copy"><strong>拖入你的 Kindle 笔记</strong><span>My Clippings.txt · 支持多个 TXT 与 JSON 备份</span></span>
+              <span class="upload-callout">选择文件<span data-icon="arrow-up-right"></span></span>
+            </button>
+            <div class="welcome-bottom">
+              <p><span data-icon="shield-check"></span>仅在本机处理，断网也能用</p>
+              <button id="sampleBtn" class="text-button accent">体验示例<span data-icon="arrow-right"></span></button>
+            </div>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <img src="assets/reading.svg" width="700" height="560" alt="" decoding="async">
+            <div class="art-caption"><span class="art-caption-line"></span><span>每一处画线，都是思想停留过的地方。</span></div>
+          </div>
         </div>
-        <div class="welcome-bottom"><p><span data-icon="shield-check"></span>文件留在你的设备上，断网也能使用。</p><button id="sampleBtn" class="text-button accent">体验示例<span data-icon="arrow-right"></span></button></div>
-        <div class="steps"><div><span>01</span><strong>连接 Kindle</strong><p>通过 USB 打开设备的 documents 文件夹</p></div><div><span>02</span><strong>找到笔记文件</strong><p>将 My Clippings.txt 拖到上方导入</p></div><div><span>03</span><strong>整理与重读</strong><p>收藏、检索，导出到你的知识库</p></div></div>
+        <div class="steps" aria-label="从 Kindle 到你的阅读空间">
+          <div><span class="step-number">01</span><div><strong>连接 Kindle</strong><p>通过 USB 打开设备的 documents 文件夹</p></div></div>
+          <div><span class="step-number">02</span><div><strong>找到笔记文件</strong><p>将 My Clippings.txt 拖到这里</p></div></div>
+          <div><span class="step-number">03</span><div><strong>整理与导出</strong><p>检索、收藏，导出到你的知识库</p></div></div>
+        </div>
       </section>
       <section id="workspace" hidden>
-        <div id="demoBanner" class="notice demo-banner" hidden><span data-icon="sparkles"></span><span>示例模式 · 以下是演示摘录，尚未保存到笔记库。导入真实文件会替换示例。</span><button id="exitDemoBtn" class="text-button">退出示例</button></div>
-        <div class="section-heading"><div><p class="eyebrow accent">YOUR READING, COLLECTED</p><h1 id="viewTitle">全部摘录</h1><p>重拾画过的线，让灵感再次发生。</p></div><span class="library-symbol" data-icon="book-open"></span></div>
-        <div class="stats-grid"><div class="stat"><span>书架藏书</span><strong id="totalBooks">0</strong><small>本书，构成你的精神地图</small></div><div class="stat"><span>摘录与笔记</span><strong id="totalNotes">0</strong><small>条值得再次遇见的文字</small></div><div class="stat"><span>特别收藏</span><strong id="totalFavorites">0</strong><small>条与你产生过共鸣的片段</small></div></div>
-        <div class="library-toolbar"><label class="search-field"><span data-icon="search"></span><input type="search" id="searchInput" aria-label="搜索笔记" placeholder="搜索书名、作者、摘录、标签…" autocomplete="off"><kbd>/</kbd></label><div class="toolbar-filters"><label class="sr-only" for="bookFilter">筛选书籍</label><select id="bookFilter"><option value="">全部书籍</option></select><label class="sr-only" for="typeFilter">筛选类型</label><select id="typeFilter"><option value="">全部类型</option><option value="highlight">标注</option><option value="note">笔记</option></select><label class="sr-only" for="tagFilter">筛选标签</label><select id="tagFilter"><option value="">全部标签</option></select><label class="sr-only" for="sortSelect">排序方式</label><select id="sortSelect"><option value="original">导入顺序</option><option value="reverse">最近导入</option><option value="title">按书名</option><option value="location">按位置</option></select></div></div>
-        <div class="results-bar"><label class="check-label"><input type="checkbox" id="selectAll">全选结果</label><p id="resultsCount" role="status" aria-live="polite"></p><button id="resetFilters" class="text-button">重置筛选</button></div>
-        <div id="notesList" class="notes-list"></div>
-        <div id="noResults" class="no-results" hidden><span data-icon="search"></span><h2>还没找到这条灵感</h2><p>换个关键词，或重置筛选再看看。</p><button class="button secondary" id="noResultsReset">重置筛选</button></div>
+        <div id="demoBanner" class="notice demo-banner" hidden>
+          <span data-icon="sparkles"></span><span>示例模式 · 以下是演示摘录，尚未保存到笔记库。导入真实文件会替换示例。</span>
+          <button id="exitDemoBtn" class="text-button">退出示例</button>
+        </div>
+        <div class="workspace-heading">
+          <div class="section-heading"><h1 id="viewTitle">全部摘录</h1></div>
+          <div class="stats-grid" aria-label="笔记库统计">
+            <div class="stat"><strong id="totalBooks">0</strong><span>本书</span></div>
+            <div class="stat"><strong id="totalNotes">0</strong><span>条摘录</span></div>
+            <div class="stat"><strong id="totalFavorites">0</strong><span>条收藏</span></div>
+          </div>
+        </div>
+        <div class="library-toolbar">
+          <label class="search-field"><span data-icon="search"></span><input type="search" id="searchInput" aria-label="搜索笔记" placeholder="搜索书名、摘录、标签…" autocomplete="off"><kbd>/</kbd></label>
+          <div class="toolbar-filters">
+            <label class="sr-only" for="bookFilter">筛选书籍</label><select id="bookFilter"><option value="">全部书籍</option></select>
+            <label class="sr-only" for="typeFilter">筛选类型</label><select id="typeFilter"><option value="">全部类型</option><option value="highlight">标注</option><option value="note">笔记</option></select>
+            <label class="sr-only" for="tagFilter">筛选标签</label><select id="tagFilter"><option value="">全部标签</option></select>
+            <label class="sr-only" for="sortSelect">排序方式</label><select id="sortSelect"><option value="original">导入顺序</option><option value="reverse">最近导入</option><option value="title">按书名</option><option value="location">按位置</option></select>
+          </div>
+        </div>
+        <div id="activeFilters" class="active-filters" aria-label="当前筛选条件"></div>
+        <div class="results-bar">
+          <label class="check-label"><input type="checkbox" id="selectAll">全选结果</label>
+          <p id="resultsCount" role="status" aria-live="polite"></p><button id="resetFilters" class="text-button">重置筛选</button>
+          <div class="view-switch" role="group" aria-label="摘录显示方式">
+            <button id="gridView" class="icon-button" aria-label="卡片视图" title="卡片视图" aria-pressed="true"><span data-icon="grid-2x2"></span></button>
+            <button id="listView" class="icon-button" aria-label="列表视图" title="列表视图" aria-pressed="false"><span data-icon="list"></span></button>
+          </div>
+        </div>
+        <div id="notesList" class="notes-list" data-view="grid"></div>
+        <div id="noResults" class="no-results" hidden>
+          <span class="no-results-symbol" data-icon="search"></span><h2>还没找到这条灵感</h2><p>换个关键词，或重置筛选再看看。</p>
+          <button class="button secondary" id="noResultsReset">重置筛选</button>
+        </div>
         <div class="pagination" id="pagination" hidden><button id="prevPage" class="button secondary"><span data-icon="chevron-left"></span>上一页</button><span id="pageInfo"></span><button id="nextPage" class="button secondary">下一页<span data-icon="chevron-right"></span></button></div>
         <div id="selectionBar" class="selection-bar" hidden><span data-icon="check"></span><span id="selectionCount"></span><button id="clearSelection" class="text-button">取消选择</button><button id="exportSelected" class="button primary"><span data-icon="download"></span>导出所选</button></div>
       </section>
-      <div id="importReport" class="notice import-report" role="status" aria-live="polite" hidden></div>
       <footer class="page-footer"><span>拾页 · 把灵感留给自己</span><span><span data-icon="lock-keyhole"></span>无上传 · 无追踪 · 无账户</span></footer>
     </div>
   </main>
   <input type="file" id="fileInput" accept=".txt,.json" multiple hidden>
-  <div id="busyOverlay" class="busy-overlay" hidden><span class="spinner"></span><span id="busyText">正在整理你的笔记…</span></div>
+  <div id="busyOverlay" class="busy-overlay" role="status" hidden><span class="spinner"></span><span id="busyText">正在整理你的笔记…</span></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <dialog id="readerDialog" class="reader-dialog" aria-labelledby="readerTitle"><div class="dialog-topline"><span class="eyebrow" id="readerType"></span><button class="icon-button" data-close aria-label="关闭阅读"><span data-icon="x"></span></button></div><h2 id="readerTitle"></h2><p id="readerMeta" class="muted"></p><div id="readerText" class="reader-text"></div><div id="readerTags" class="reader-tags"></div><div class="dialog-footer reader-actions"><div><button id="readerFavorite" class="button secondary"></button><button id="readerTagBtn" class="button secondary"><span data-icon="tag"></span>标签</button><button id="readerCopy" class="button secondary"><span data-icon="copy"></span>复制</button></div><div class="reader-navigation"><button id="readerPrev" class="icon-button" aria-label="上一篇"><span data-icon="chevron-left"></span></button><span id="readerPosition"></span><button id="readerNext" class="icon-button" aria-label="下一篇"><span data-icon="chevron-right"></span></button></div></div></dialog>
-  <dialog id="tagDialog" class="small-dialog" aria-labelledby="tagTitle"><div class="dialog-topline"><span class="dialog-icon" data-icon="tag"></span><button class="icon-button" data-close aria-label="关闭标签编辑"><span data-icon="x"></span></button></div><h2 id="tagTitle">给灵感一条线索</h2><p class="muted">标签会随 JSON 备份一起保存。</p><label for="tagInput" class="field-label">标签（用逗号分隔）</label><input id="tagInput" class="text-input" placeholder="例如：方法，写作，值得重读"><div class="dialog-footer"><button class="button secondary" data-close>取消</button><button id="saveTags" class="button primary">保存标签</button></div></dialog>
-  <dialog id="exportDialog" class="small-dialog" aria-labelledby="exportTitle"><div class="dialog-topline"><span class="dialog-icon" data-icon="download"></span><button class="icon-button" data-close aria-label="关闭导出"><span data-icon="x"></span></button></div><h2 id="exportTitle">带走你的灵感</h2><p class="muted">保留文字，也保留它们的来处。</p><label class="field-label" for="exportScope">导出范围</label><select id="exportScope" class="full-width"></select><fieldset class="format-options"><legend class="field-label">文件格式</legend><label><input type="radio" name="exportFormat" value="md" checked><span><strong>Markdown</strong><small>Obsidian / 知识库</small></span></label><label><input type="radio" name="exportFormat" value="txt"><span><strong>TXT</strong><small>纯文本阅读</small></span></label><label><input type="radio" name="exportFormat" value="json"><span><strong>JSON</strong><small>完整备份与恢复</small></span></label></fieldset><p id="exportSummary" class="export-summary" role="status"></p><div class="dialog-footer"><button class="button secondary" data-close>取消</button><button id="downloadBtn" class="button primary"><span data-icon="download"></span>下载文件</button></div></dialog>
-  <dialog id="clearDialog" class="small-dialog" aria-labelledby="clearTitle"><div class="dialog-topline"><span class="dialog-icon" data-icon="trash-2"></span><button class="icon-button" data-close aria-label="关闭清空确认"><span data-icon="x"></span></button></div><h2 id="clearTitle">清空这个阅读空间？</h2><p class="muted">将移除当前笔记、收藏与标签。建议先导出 JSON 备份，原始 Kindle 文件不会受影响。</p><div class="dialog-footer"><button class="button secondary" data-close>保留笔记</button><button id="confirmClear" class="button danger">确认清空</button></div></dialog>
-  <dialog id="shortcutsDialog" class="small-dialog" aria-labelledby="shortcutsTitle"><div class="dialog-topline"><span class="dialog-icon" data-icon="command"></span><button class="icon-button" data-close aria-label="关闭快捷键说明"><span data-icon="x"></span></button></div><h2 id="shortcutsTitle">少一点点击，多一点专注</h2><dl class="shortcut-list"><div><dt>搜索笔记</dt><dd><kbd>/</kbd> 或 <kbd>Ctrl / ⌘ K</kbd></dd></div><div><dt>关闭弹窗</dt><dd><kbd>Esc</kbd></dd></div><div><dt>移动焦点 / 执行操作</dt><dd><kbd>Tab</kbd> / <kbd>Enter</kbd></dd></div></dl><p class="muted">输入文字与中文输入法合成期间，快捷键不会打断你。</p></dialog>
+  <dialog id="readerDialog" class="reader-dialog" aria-labelledby="readerTitle">
+    <div class="dialog-topline"><span class="eyebrow" id="readerType"></span><button class="icon-button" data-close aria-label="关闭阅读"><span data-icon="x"></span></button></div>
+    <h2 id="readerTitle"></h2><p id="readerMeta" class="muted"></p>
+    <div id="readerText" class="reader-text"></div><div id="readerTags" class="reader-tags"></div>
+    <div class="dialog-footer reader-actions">
+      <div><button id="readerFavorite" class="button secondary"></button><button id="readerTagBtn" class="button secondary"><span data-icon="tag"></span>标签</button><button id="readerCopy" class="button secondary"><span data-icon="copy"></span>复制</button></div>
+      <div class="reader-navigation"><button id="readerPrev" class="icon-button" aria-label="上一篇"><span data-icon="chevron-left"></span></button><span id="readerPosition"></span><button id="readerNext" class="icon-button" aria-label="下一篇"><span data-icon="chevron-right"></span></button></div>
+    </div>
+    <div class="reader-progress-row"><progress id="readerProgress" max="1" value="0" aria-label="摘录阅读进度"></progress><span>← → 翻篇</span></div>
+  </dialog>
+  <dialog id="tagDialog" class="small-dialog" aria-labelledby="tagTitle">
+    <div class="dialog-topline"><span class="dialog-icon" data-icon="tag"></span><button class="icon-button" data-close aria-label="关闭标签编辑"><span data-icon="x"></span></button></div>
+    <h2 id="tagTitle">编辑标签</h2><p class="muted">标签会随 JSON 备份一起保存。</p>
+    <label for="tagInput" class="field-label">标签（用逗号分隔）</label><input id="tagInput" class="text-input" placeholder="例如：方法，写作，值得重读">
+    <div class="dialog-footer"><button class="button secondary" data-close>取消</button><button id="saveTags" class="button primary">保存标签</button></div>
+  </dialog>
+  <dialog id="exportDialog" class="small-dialog" aria-labelledby="exportTitle">
+    <div class="dialog-topline"><span class="dialog-icon" data-icon="download"></span><button class="icon-button" data-close aria-label="关闭导出"><span data-icon="x"></span></button></div>
+    <h2 id="exportTitle">导出笔记</h2><p class="muted">保留文字，也保留它们的来处。</p>
+    <label class="field-label" for="exportScope">导出范围</label><select id="exportScope" class="full-width"></select>
+    <fieldset class="format-options">
+      <legend class="field-label">文件格式</legend>
+      <label><input type="radio" name="exportFormat" value="md" checked><span><strong>Markdown</strong><small>Obsidian / 知识库</small></span></label>
+      <label><input type="radio" name="exportFormat" value="txt"><span><strong>TXT</strong><small>纯文本阅读</small></span></label>
+      <label><input type="radio" name="exportFormat" value="json"><span><strong>JSON</strong><small>完整备份与恢复</small></span></label>
+    </fieldset>
+    <p id="exportSummary" class="export-summary" role="status"></p>
+    <div class="dialog-footer"><button class="button secondary" data-close>取消</button><button id="downloadBtn" class="button primary"><span data-icon="download"></span>下载文件</button></div>
+  </dialog>
+  <dialog id="clearDialog" class="small-dialog" aria-labelledby="clearTitle">
+    <div class="dialog-topline"><span class="dialog-icon" data-icon="trash-2"></span><button class="icon-button" data-close aria-label="关闭清空确认"><span data-icon="x"></span></button></div>
+    <h2 id="clearTitle">清空这个阅读空间？</h2><p class="muted">将移除当前笔记、收藏与标签。建议先导出 JSON 备份，原始 Kindle 文件不会受影响。</p>
+    <div class="dialog-footer"><button class="button secondary" data-close>保留笔记</button><button id="confirmClear" class="button danger">确认清空</button></div>
+  </dialog>
+  <dialog id="shortcutsDialog" class="small-dialog" aria-labelledby="shortcutsTitle">
+    <div class="dialog-topline"><span class="dialog-icon" data-icon="command"></span><button class="icon-button" data-close aria-label="关闭快捷键说明"><span data-icon="x"></span></button></div>
+    <h2 id="shortcutsTitle">键盘快捷键</h2>
+    <dl class="shortcut-list"><div><dt>搜索笔记</dt><dd><kbd>/</kbd> 或 <kbd>Ctrl / ⌘ K</kbd></dd></div><div><dt>阅读上一篇 / 下一篇</dt><dd><kbd>←</kbd> / <kbd>→</kbd></dd></div><div><dt>关闭弹窗</dt><dd><kbd>Esc</kbd></dd></div><div><dt>移动焦点 / 执行操作</dt><dd><kbd>Tab</kbd> / <kbd>Enter</kbd></dd></div></dl>
+    <p class="muted">输入文字与中文输入法合成期间，快捷键不会打断你。</p>
+  </dialog>
   <noscript><p class="noscript">请启用 JavaScript，以在本地解析和整理笔记。</p></noscript>
 </body>
 </html>

@@ -28,7 +28,7 @@ SOFTWARE.
 
 ## Lucide / Feather icons
 
-The inline icon paths in `app.js` are a small subset of [Lucide](https://github.com/lucide-icons/lucide). No icon package or CDN is loaded at runtime.
+The inline icon paths in `js/view.js` are a small subset of [Lucide](https://github.com/lucide-icons/lucide). No icon package or CDN is loaded at runtime.
 
 ISC License
 

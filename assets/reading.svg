@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 560" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="350" y1="74" x2="350" y2="416" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#29382F" stop-opacity=".3"/>
+      <stop offset=".66" stop-color="#33483A" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#25362B" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#E6AD79" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#E6AD79" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="448" y1="100" x2="448" y2="205" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5CEA2"/>
+      <stop offset="1" stop-color="#ECA47A"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="238" y1="189" x2="362" y2="379" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A9B696"/>
+      <stop offset="1" stop-color="#5F7D65"/>
+    </linearGradient>
+    <linearGradient id="near" x1="442" y1="243" x2="371" y2="395" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#587C62"/>
+      <stop offset="1" stop-color="#263F31"/>
+    </linearGradient>
+    <linearGradient id="left-page" x1="100" y1="350" x2="355" y2="403" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E4E4CC"/>
+      <stop offset=".65" stop-color="#C9D0B6"/>
+      <stop offset="1" stop-color="#81977D"/>
+    </linearGradient>
+    <linearGradient id="right-page" x1="350" y1="405" x2="597" y2="353" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7B9279"/>
+      <stop offset=".22" stop-color="#B6C4A6"/>
+      <stop offset="1" stop-color="#E5E5CF"/>
+    </linearGradient>
+    <linearGradient id="paper-edge" x1="352" y1="388" x2="351" y2="483" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8C4A7"/>
+      <stop offset="1" stop-color="#8B9B7F"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="443" y1="405" x2="465" y2="487" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0AF84"/>
+      <stop offset="1" stop-color="#CD795B"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#080E0B" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#080E0B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer result="grain"><feFuncA type="linear" slope=".065"/></feComponentTransfer>
+      <feComposite in="grain" in2="SourceGraphic" operator="in" result="clipped-grain"/>
+      <feBlend in="SourceGraphic" in2="clipped-grain" mode="soft-light"/>
+    </filter>
+    <path id="fir" d="M0 0-7 13H-3L-12 26H-6L-17 41H-8L-21 57H-2V67H2V57H21L8 41H17L6 26H12L3 13H7L0 0Z"/>
+    <clipPath id="left-clip"><path d="M99 327C187 308 283 331 350 392V461C273 407 191 398 114 419L99 327Z"/></clipPath>
+    <clipPath id="right-clip"><path d="M350 392C416 331 512 308 601 327L586 419C510 398 427 407 350 461V392Z"/></clipPath>
+  </defs>
+
+  <!-- A landscape without a frame: the book is the beginning of the horizon. -->
+  <ellipse cx="352" cy="286" rx="251" ry="218" fill="url(#sky)"/>
+  <circle cx="446" cy="157" r="130" fill="url(#halo)"/>
+  <path d="M138 287A217 217 0 0 1 551 198" stroke="#79917B" stroke-opacity=".2" stroke-width=".8" stroke-dasharray="2 7"/>
+  <path d="M165 174A224 224 0 0 1 352 75" stroke="#97AA8C" stroke-opacity=".22" stroke-width=".7"/>
+  <circle cx="446" cy="157" r="51" fill="url(#sun)"/>
+  <path d="M401 134H491M397 145H495M396 156H497M398 167H495M401 178H491M409 189H483" stroke="#FFDABD" stroke-opacity=".22" stroke-width=".6"/>
+  <path d="M168 221C192 214 208 218 224 215M490 225C518 217 539 221 560 216M432 91H479" stroke="#95AB93" stroke-opacity=".24" stroke-linecap="round"/>
+  <g stroke="#AEC1A4" stroke-opacity=".58" stroke-width="1.1" stroke-linecap="round">
+    <path d="M271 96V104M267 100H275M558 264V272M554 268H562M148 271V277M145 274H151"/>
+    <path d="M201 156V160M199 158H203"/>
+  </g>
+  <g fill="#BCBFA2" opacity=".6">
+    <circle cx="340" cy="115" r="1.2"/><circle cx="523" cy="129" r="1"/>
+    <circle cx="204" cy="255" r="1"/><circle cx="576" cy="314" r="1.1"/>
+    <circle cx="315" cy="68" r="1"/><circle cx="135" cy="231" r=".8"/>
+  </g>
+  <g stroke="#C3C9AE" stroke-width="1.4" stroke-linecap="round" opacity=".75">
+    <path d="M344 148C350 144 355 145 358 149 361 144 365 142 371 144"/>
+    <path d="M378 123C382 121 385 122 387 125 389 122 392 121 396 122"/>
+  </g>
+
+  <!-- Distant ridges are intentionally irregular, like layered woodcuts. -->
+  <g filter="url(#grain)">
+    <path d="M124 352 166 296 192 305 228 257 244 266 278 224 302 243 332 220 371 256 401 248 431 220 466 259 486 252 525 292 547 283 584 344 350 414Z" fill="#48624E"/>
+    <path d="M132 359 187 308 215 316 256 259 284 231 306 186 330 213 352 234 377 270 402 291 429 317 487 341 567 360 350 423Z" fill="url(#ridge)"/>
+    <path d="m306 186 9 50 28 27 5 31 31 34 40 40-65 34-25-69-24-37-13-48-15-28Z" fill="#69896E"/>
+    <path d="m306 186-22 45-14 37-18 24 27-14 19-24 9-20 8 2-9-50Z" fill="#D2D7B8" opacity=".76"/>
+    <path d="m310 224 11 26 17 13m-46-16-17 36-22 18m59-49 11 44 24 30m-56-45-13 39-27 30m72-37 18 46 17 16m-49-40-8 32-12 16" stroke="#C4CEAA" stroke-opacity=".4" stroke-width="1" stroke-linecap="round"/>
+    <path d="M155 362C193 324 226 322 249 329 278 338 280 356 311 354 343 352 352 326 386 306L426 263 451 282 468 277 495 303 528 318 574 358 350 430Z" fill="url(#near)"/>
+    <path d="m426 263-14 43-24 21-8 31 35-25 13-36 23-15-25-19Z" fill="#789776" opacity=".72"/>
+    <path d="M184 368C245 334 270 389 318 367 369 344 394 369 422 349 459 324 508 339 558 371L350 432Z" fill="#34533D"/>
+    <path d="M156 378C222 353 264 384 303 379 349 373 377 388 417 371 461 353 513 363 549 387L350 435Z" fill="#263E2E"/>
+    <path d="M192 346C233 333 259 351 274 355M435 318C455 309 477 319 490 324M383 348C398 337 409 337 422 339" stroke="#ACC29A" stroke-opacity=".28" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <g fill="#3B5D43">
+    <use href="#fir" transform="translate(200 289) scale(.44)"/>
+    <use href="#fir" transform="translate(222 304) scale(.32)"/>
+    <use href="#fir" transform="translate(493 286) scale(.42)"/>
+    <use href="#fir" transform="translate(509 306) scale(.29)"/>
+    <use href="#fir" transform="translate(466 308) scale(.34)"/>
+  </g>
+  <g fill="#1E3528">
+    <use href="#fir" transform="translate(171 300) scale(.82)"/>
+    <use href="#fir" transform="translate(197 322) scale(.64)"/>
+    <use href="#fir" transform="translate(222 338) scale(.48)"/>
+    <use href="#fir" transform="translate(525 304) scale(.84)"/>
+    <use href="#fir" transform="translate(499 328) scale(.67)"/>
+    <use href="#fir" transform="translate(476 344) scale(.5)"/>
+  </g>
+  <g stroke="#9DB58C" stroke-width=".7" stroke-opacity=".3">
+    <path d="m171 317 0 47m0-34-7 8m7 1 10 10m-10-1-12 11m366-35v43m0-30-9 10m9-1 12 11m-12-3-13 12"/>
+  </g>
+
+  <!-- Cloth cover, individual signatures, and softly curved leaves. -->
+  <ellipse cx="350" cy="494" rx="245" ry="32" fill="url(#shadow)"/>
+  <path d="M83 349C173 327 273 351 350 410 427 351 527 327 617 349L602 438C511 419 434 442 359 490H341C266 442 189 419 98 438L83 349Z" fill="#52694E" stroke="#819274" stroke-width="1.1"/>
+  <path d="M92 347C179 326 278 350 350 407 424 350 521 326 608 347L591 431C505 414 424 437 350 483 276 437 195 414 109 431L92 347Z" fill="url(#paper-edge)"/>
+  <g stroke="#576E54" stroke-width=".8" opacity=".7">
+    <path d="M103 418C190 396 280 427 350 473 420 427 510 396 597 418"/>
+    <path d="M104 422C192 401 279 431 350 477 421 431 508 401 596 422"/>
+    <path d="M106 426C194 407 280 435 350 481 420 435 506 407 594 426"/>
+  </g>
+  <path d="M350 392C283 331 187 308 99 327L114 419C191 398 273 407 350 461V392Z" fill="url(#left-page)"/>
+  <path d="M350 392C416 331 512 308 601 327L586 419C510 398 427 407 350 461V392Z" fill="url(#right-page)"/>
+  <path d="M99 327C187 308 283 331 350 392 416 331 512 308 601 327" stroke="#F0EDD6" stroke-opacity=".8" stroke-width="1.5"/>
+  <path d="M350 393V459" stroke="#4C6C50" stroke-width="2"/>
+  <path d="M347 394V455M353 394V455" stroke="#D1D8BA" stroke-opacity=".4" stroke-width=".8"/>
+  <g clip-path="url(#left-clip)" stroke="#8B9D7D" stroke-width="1" stroke-opacity=".48">
+    <path d="M124 344C194 332 265 354 320 390M126 354C196 342 267 364 322 400M128 365C198 353 269 375 324 411M130 376C200 364 271 386 326 422M132 387C202 375 273 397 328 433"/>
+    <path d="M133 400C179 392 221 399 256 411"/>
+  </g>
+  <g clip-path="url(#right-clip)" stroke="#819775" stroke-width="1" stroke-opacity=".45">
+    <path d="M377 392C430 355 506 331 575 344M375 403C428 366 504 342 573 355M373 414C426 377 502 353 571 366M371 425C424 388 500 364 569 377M369 436C422 399 498 375 567 388"/>
+    <path d="M461 411C500 398 531 395 565 400"/>
+  </g>
+  <path d="M431 351C441 346 451 342 461 339L469 429 477 483 458 476 445 489 440 427 431 351Z" fill="url(#ribbon)"/>
+  <path d="m435 353 9 75 5 53m8-137 8 84 8 48" stroke="#F8CCA3" stroke-opacity=".4" stroke-width=".9"/>
+  <path d="M108 432C198 414 277 440 341 486M359 486C424 440 504 414 592 432" stroke="#ADBB99" stroke-opacity=".55" stroke-width=".8"/>
+  <path d="M341 487C345 490 355 490 359 487" stroke="#C5CAAA" stroke-width="1.3"/>
+
+  <!-- Quiet botanical marks tie the landscape back into the page. -->
+  <g stroke="#839C77" stroke-width="1" stroke-linecap="round" opacity=".7">
+    <path d="M103 469c-12-17-21-31-21-50m7 26c-9 0-15-7-17-15 9 1 14 7 17 15Zm-4-11c7-3 9-10 7-18-7 4-10 10-7 18Z"/>
+    <path d="M592 475c13-11 22-25 26-40m-18 32c9 3 17-1 22-8-10-3-17 0-22 8Zm9-11c-6-5-6-12-2-19 6 6 7 12 2 19Z"/>
+  </g>
+</svg>
